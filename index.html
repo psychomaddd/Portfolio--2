@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arpit Girotra | Design Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --w-bg:#F7F5F1;--w-bg2:#EDEAE4;--w-bg3:#E5E1DA;
+  --w-ink:#1A1917;--w-muted:#8C8780;
+  --w-line:rgba(26,25,23,0.09);--w-line2:rgba(26,25,23,0.22);
+  --l-bg:#0C0C0C;--l-bg2:#111111;
+  --l-text:#EEECEA;--l-muted:rgba(238,236,234,0.3);
+  --l-accent:#E8FF5A;--l-line:rgba(255,255,255,0.07);
+  --ease:cubic-bezier(0.4,0,0.2,1);--t:.55s var(--ease);--tf:.22s var(--ease);
+}
+body{background:var(--w-bg);color:var(--w-ink);font-family:'Inter',sans-serif;font-size:15px;line-height:1.75;overflow-x:hidden;transition:background var(--t),color var(--t)}
+body.life{background:var(--l-bg);color:var(--l-text)}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(26,25,23,0.2)}
+body.life ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:18px 52px;background:rgba(247,245,241,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--w-line);transition:background var(--t),border-color var(--t)}
+body.life header{background:rgba(12,12,12,0.97);border-bottom-color:var(--l-line)}
+.logo{font-family:'Anton',sans-serif;font-size:17px;color:var(--w-ink);letter-spacing:.5px;cursor:pointer;transition:color var(--t);user-select:none}
+body.life .logo{color:var(--l-text)}
+.hdr-r{display:flex;align-items:center;gap:20px}
+.tgl{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:6px 12px;transition:background var(--tf)}
+.tgl:hover{background:rgba(26,25,23,0.05)}body.life .tgl:hover{background:rgba(255,255,255,0.05)}
+.tl{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:500;transition:color var(--tf)}
+.tw{color:var(--w-ink)}body.life .tw{color:rgba(238,236,234,0.25)}
+.tf{color:var(--w-muted)}body.life .tf{color:var(--l-accent)}
+.tgl-tr{width:40px;height:22px;background:rgba(26,25,23,0.12);border:1px solid rgba(26,25,23,0.22);border-radius:11px;position:relative;transition:all var(--t)}
+body.life .tgl-tr{background:rgba(232,255,90,0.12);border-color:rgba(232,255,90,0.35)}
+.tgl-th{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--w-ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background var(--t)}
+body.life .tgl-th{transform:translateX(18px);background:var(--l-accent)}
+.hi-btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--w-ink);background:none;border:1px solid var(--w-line2);padding:8px 18px;cursor:pointer;transition:all var(--tf)}
+.hi-btn:hover{background:var(--w-ink);color:var(--w-bg)}
+body.life .hi-btn{color:var(--l-text);border-color:rgba(255,255,255,0.18)}
+body.life .hi-btn:hover{background:var(--l-text);color:var(--l-bg)}
+.work-wrap,.life-wrap{transition:opacity .35s var(--ease)}
+.life-wrap{display:none;opacity:0}
+
+/* ═══ WORK HERO — split layout ═══ */
+.w-hero{min-height:640px;padding:96px 52px 80px;display:grid;grid-template-columns:1fr 420px;align-items:end;gap:48px;border-bottom:2px solid var(--w-ink);position:relative;overflow:hidden;background:var(--w-bg)}
+.w-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(26,25,23,0.08) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.w-hero-left{position:relative;z-index:1}
+.w-hero-label{display:flex;align-items:center;gap:12px;margin-bottom:28px;opacity:0;animation:fadeUp .6s .08s forwards}
+.w-hero-label span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--w-muted);font-weight:400}
+.w-hero-label::before{content:'';width:32px;height:1px;background:var(--w-muted)}
+.w-h1{font-family:'Anton',sans-serif;font-size:clamp(44px,6.5vw,88px);line-height:.95;letter-spacing:.5px;text-transform:uppercase;margin-bottom:44px;opacity:0;animation:fadeUp .6s .18s forwards}
+.w-h1 .hl{position:relative;display:inline-block;white-space:nowrap}
+.w-h1 .hl::after{content:'';position:absolute;bottom:4px;left:-3px;right:-3px;height:40%;background:rgba(201,168,76,0.24);z-index:-1;transform:scaleX(0);transform-origin:left;animation:hlIn 0.65s 1s var(--ease) forwards}
+@keyframes hlIn{to{transform:scaleX(1)}}
+.w-hero-desc{font-size:15px;color:var(--w-muted);max-width:400px;line-height:1.9;font-weight:300;margin-bottom:36px;opacity:0;animation:fadeUp .6s .28s forwards}
+.w-hero-actions{display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp .6s .36s forwards}
+.hi-cta{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--w-bg);background:var(--w-ink);border:none;padding:13px 26px;cursor:pointer;transition:opacity var(--tf)}
+.hi-cta:hover{opacity:.8}
+.w-hero-open{font-size:11px;color:var(--w-muted);letter-spacing:1px;font-weight:400}
+
+/* ── Hero right: floating mockup frames ── */
+.w-hero-frames{position:relative;z-index:1;opacity:0;animation:fadeIn .8s .6s forwards}
+.frames-svg{width:100%;max-width:400px;filter:drop-shadow(0 20px 48px rgba(26,25,23,0.12))}
+
+/* ═══ STATS ═══ */
+.w-stats{display:flex;border-bottom:1px solid var(--w-line);overflow-x:auto;background:var(--w-bg)}
+.w-stat{flex:1;min-width:88px;padding:36px 22px;border-right:1px solid var(--w-line);text-align:center}
+.w-stat:last-child{border-right:none}
+.sv{font-family:'Anton',sans-serif;font-size:40px;color:var(--w-ink);line-height:1;display:block;letter-spacing:.5px}
+.sl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--w-muted);margin-top:4px;display:block;font-weight:400}
+
+/* ═══ PHILOSOPHY ═══ */
+.w-phil{background:var(--w-ink);padding:96px 64px;color:#F7F5F1}
+.w-phil-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:60px;padding-bottom:32px;border-bottom:1px solid rgba(247,245,241,0.1)}
+.w-phil-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,245,241,0.28);font-weight:400}
+.w-phil-h{font-family:'Anton',sans-serif;font-size:clamp(22px,3vw,32px);text-transform:uppercase;letter-spacing:.5px;color:#F7F5F1}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.07)}
+.phil-item{background:var(--w-ink);padding:52px 40px;opacity:0;transform:translateY(10px);transition:opacity .55s,transform .55s}
+.phil-item.vis{opacity:1;transform:translateY(0)}
+.phil-item:hover{background:rgba(255,255,255,0.03)}
+.phn{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,245,241,0.22);margin-bottom:16px;font-weight:400}
+.pht{font-family:'Anton',sans-serif;font-size:clamp(17px,2.2vw,23px);text-transform:uppercase;letter-spacing:.3px;color:#F7F5F1;margin-bottom:16px;line-height:1.1}
+.phb{font-size:13px;color:rgba(247,245,241,0.44);line-height:1.9;font-weight:300}
+
+/* ═══ SECTION BREAKS ═══ */
+.sec-brk{display:flex;align-items:center;justify-content:space-between;padding:36px 52px;background:var(--w-bg3);border-bottom:1px solid var(--w-line);border-top:3px solid var(--w-ink)}
+.sec-n{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--w-muted);font-weight:400}
+.sec-h{font-family:'Anton',sans-serif;font-size:clamp(20px,2.8vw,30px);text-transform:uppercase;letter-spacing:.5px}
+
+/* ═══ CAPABILITIES ═══ */
+.pil-row{display:grid;grid-template-columns:230px 1fr;padding:56px 52px;border-bottom:1px solid var(--w-line);transition:background var(--tf);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,background var(--tf)}
+.pil-row:nth-child(even){background:var(--w-bg2)}
+.pil-row.vis{opacity:1;transform:translateY(0)}
+.pil-row:hover{background:var(--w-bg3)}
+.pl{padding-right:48px}
+.piln{font-size:10px;letter-spacing:2px;color:var(--w-muted);margin-bottom:6px;font-weight:400}
+.pilnm{font-size:17px;font-weight:600;color:var(--w-ink);letter-spacing:-.2px;margin-bottom:4px}
+.pilsub{font-size:12px;color:var(--w-muted);font-weight:300;line-height:1.5}
+.pild{font-size:14px;color:var(--w-muted);line-height:1.85;margin-bottom:20px;font-weight:300}
+.pilpts{list-style:none}
+.pilpts li{font-size:13px;padding:9px 0;border-bottom:1px solid var(--w-line);display:flex;gap:12px;color:var(--w-ink);line-height:1.6;font-weight:400}
+.pilpts li:last-child{border-bottom:none}
+.pilpts li::before{content:'—';color:var(--w-muted);flex-shrink:0;font-weight:300}
+
+/* ═══ EXPERIENCE ═══ */
+.exp-wrap{background:var(--w-bg)}
+.exp-row{display:grid;grid-template-columns:210px 1fr;padding:56px 52px;border-bottom:1px solid var(--w-line);transition:background var(--tf);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,background var(--tf)}
+.exp-row.vis{opacity:1;transform:translateY(0)}
+.exp-row:hover{background:var(--w-bg2)}
+.el{padding-right:48px}
+.ep{font-size:11px;letter-spacing:1px;color:var(--w-muted);margin-bottom:4px;font-weight:400}
+.eco{font-size:15px;font-weight:600;color:var(--w-ink)}
+.ect{font-size:12px;color:var(--w-muted);margin-top:2px;font-weight:300;font-style:italic}
+.eci{font-size:12px;color:var(--w-muted);margin-top:2px;font-weight:300}
+.er{font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;margin-bottom:6px;letter-spacing:.3px}
+.escope{font-size:13px;color:var(--w-muted);font-weight:300;margin-bottom:20px;font-style:italic;border-left:2px solid var(--w-line2);padding-left:14px;line-height:1.75}
+.erl{list-style:none}
+.erl li{font-size:13px;padding:9px 0;border-bottom:1px solid var(--w-line);display:flex;gap:12px;color:var(--w-muted);line-height:1.75;font-weight:300;transition:color var(--tf)}
+.erl li:hover{color:var(--w-ink)}
+.erl li:last-child{border-bottom:none}
+.erl li::before{content:'→';color:var(--w-muted);flex-shrink:0;margin-top:1px}
+
+/* ═══ PROJECTS — card grid with visuals ═══ */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--w-line);border-top:1px solid var(--w-line)}
+.proj-card{background:var(--w-bg);cursor:pointer;transition:background var(--tf);overflow:hidden;opacity:0;transform:translateY(12px);transition:opacity .55s,transform .55s,background var(--tf)}
+.proj-card.vis{opacity:1;transform:translateY(0)}
+.proj-card:hover{background:var(--w-bg2)}
+.proj-card:hover .proj-arr{opacity:1;transform:translateX(0)}
+.proj-card:hover .proj-img img{transform:scale(1.04)}
+/* visual panel */
+.proj-img{height:240px;overflow:hidden;position:relative;background:var(--w-bg2)}
+.proj-img svg,.proj-img img{width:100%;height:100%;display:block;transition:transform .5s var(--ease)}
+.proj-img img{object-fit:cover}
+/* card body */
+.proj-body{padding:32px 32px 36px}
+.proj-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pco{font-size:11px;letter-spacing:1px;color:var(--w-muted);font-weight:400;text-transform:uppercase}
+.proj-arr{font-size:15px;color:var(--w-muted);opacity:0;transform:translateX(-6px);transition:all var(--tf)}
+.pnm{font-size:18px;font-weight:600;color:var(--w-ink);margin-bottom:8px;letter-spacing:-.2px;line-height:1.2}
+.poc{font-size:13px;color:var(--w-muted);font-weight:300;margin-bottom:18px}
+.ptags{display:flex;gap:7px;flex-wrap:wrap}
+.ptag{font-size:10px;padding:3px 9px;border:1px solid var(--w-line2);color:var(--w-muted);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
+
+/* ═══ PROJECT DRAWER ═══ */
+#projDrawer{position:fixed;top:0;right:0;bottom:0;width:560px;background:var(--w-bg);border-left:1px solid var(--w-line2);z-index:700;transform:translateX(100%);transition:transform .48s var(--ease);overflow-y:auto;padding:56px 48px}
+#projDrawer.open{transform:translateX(0)}
+#projOv{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.28);z-index:699;backdrop-filter:blur(4px)}
+#projOv.on{display:block}
+.pd-back{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--w-muted);cursor:pointer;margin-bottom:36px;font-weight:500;transition:color var(--tf);background:none;border:none;padding:0}
+.pd-back:hover{color:var(--w-ink)}
+.pd-hero-img{width:100%;height:180px;object-fit:cover;margin-bottom:24px;display:block}
+.pd-nm{font-family:'Anton',sans-serif;font-size:32px;text-transform:uppercase;line-height:1;letter-spacing:.3px;margin-bottom:5px}
+.pd-co{font-size:12px;color:var(--w-muted);letter-spacing:2px;text-transform:uppercase;font-weight:400;margin-bottom:20px}
+.pd-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.pd-tag{font-size:10px;padding:5px 12px;border:1px solid var(--w-line2);color:var(--w-muted);letter-spacing:1px;text-transform:uppercase}
+.pd-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w-line);border:1px solid var(--w-line);margin-bottom:32px}
+.pd-metric{background:var(--w-bg);padding:22px 16px;text-align:center}
+.pd-mv{font-family:'Anton',sans-serif;font-size:28px;letter-spacing:.5px;display:block;color:var(--w-ink)}
+.pd-ml{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--w-muted);margin-top:4px;display:block;font-weight:400}
+.pd-lead{background:var(--w-ink);color:#F7F5F1;padding:26px 24px;margin-bottom:32px}
+.pd-lead-l{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,245,241,0.3);margin-bottom:10px;font-weight:400;display:block}
+.pd-lead-t{font-size:13px;color:rgba(247,245,241,0.68);line-height:1.9;font-weight:300}
+.pd-sec{margin-bottom:28px}
+.pd-sl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--w-muted);margin-bottom:12px;font-weight:500;display:block}
+.pd-txt{font-size:14px;color:var(--w-ink);line-height:1.85;font-weight:300}
+.pd-list{list-style:none;margin-top:10px}
+.pd-list li{font-size:13px;padding:9px 0;border-bottom:1px solid var(--w-line);color:var(--w-muted);line-height:1.7;display:flex;gap:10px;font-weight:300}
+.pd-list li::before{content:'→';color:var(--w-muted);flex-shrink:0}
+.pd-list li:last-child{border-bottom:none}
+
+/* ═══ FOOTER ═══ */
+footer{padding:72px 52px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:36px;border-top:1px solid var(--w-line);transition:border-color var(--t)}
+body.life footer{border-top-color:var(--l-line)}
+.ft-nm{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,44px);text-transform:uppercase;line-height:1;margin-bottom:4px;letter-spacing:.5px;transition:color var(--t)}
+body.life .ft-nm{color:var(--l-text)}
+.ft-role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--w-muted);margin-bottom:18px;font-weight:400;transition:color var(--t)}
+body.life .ft-role{color:var(--l-muted)}
+.ft-links{display:flex;flex-direction:column;gap:8px}
+.ft-a{color:var(--w-ink);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px;font-weight:300;transition:color var(--tf)}
+.ft-a:hover{color:var(--w-muted)}
+body.life .ft-a{color:rgba(238,236,234,0.55)}body.life .ft-a:hover{color:var(--l-text)}
+.ft-r{text-align:right;font-size:11px;color:var(--w-muted);font-weight:300;transition:color var(--t)}
+body.life .ft-r{color:var(--l-muted)}
+.ft-avail{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--w-ink);border:1px solid var(--w-line2);padding:5px 10px;font-weight:500}
+
+/* ═══ HELLO MODAL ═══ */
+#hiOv{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+#hiOv.on{display:flex}
+.hi-modal{background:var(--w-bg);padding:52px;max-width:420px;width:90%;position:relative}
+body.life .hi-modal{background:#181818;color:var(--l-text)}
+.hi-x{position:absolute;top:18px;right:18px;background:none;border:none;cursor:pointer;font-size:20px;color:var(--w-muted);line-height:1;transition:color var(--tf)}
+.hi-x:hover{color:var(--w-ink)}
+body.life .hi-x{color:var(--l-muted)}body.life .hi-x:hover{color:var(--l-text)}
+.hi-ttl{font-family:'Anton',sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.hi-sub{font-size:13px;color:var(--w-muted);margin-bottom:30px;font-weight:300}
+body.life .hi-sub{color:var(--l-muted)}
+.hi-contacts{display:flex;flex-direction:column;margin-bottom:26px}
+.hi-c{font-size:14px;color:var(--w-ink);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--w-line);font-weight:300;display:flex;align-items:center;gap:8px;transition:color var(--tf)}
+.hi-c:first-child{border-top:1px solid var(--w-line)}
+.hi-c:hover{color:var(--w-muted)}
+body.life .hi-c{color:var(--l-text);border-color:var(--l-line)}
+body.life .hi-c:first-child{border-top-color:var(--l-line)}
+.hi-cv{display:block;text-align:center;font-size:13px;font-weight:500;padding:13px 24px;background:var(--w-ink);color:var(--w-bg);text-decoration:none;transition:opacity var(--tf)}
+.hi-cv:hover{opacity:.82}
+body.life .hi-cv{background:var(--l-accent);color:#0C0C0C}
+
+/* ═══════════ LIFE ═══════════ */
+.l-hero{min-height:820px;padding:0 64px 0;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--l-line)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.l-hero-ghost{position:absolute;right:-20px;top:40px;font-family:'Anton',sans-serif;font-size:clamp(220px,30vw,360px);color:transparent;-webkit-text-stroke:1px rgba(232,255,90,0.06);line-height:1;user-select:none;pointer-events:none;letter-spacing:-8px}
+.l-hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 30%,rgba(232,255,90,0.04),transparent 70%);pointer-events:none}
+.l-hi{position:relative;z-index:2}
+.l-over{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--l-muted);margin-bottom:32px;font-weight:400;opacity:0;animation:fadeUp .7s .1s forwards}
+.l-h1{font-family:'Anton',sans-serif;font-size:clamp(64px,9.5vw,132px);line-height:.93;letter-spacing:.5px;text-transform:uppercase;margin-bottom:36px;opacity:0;animation:fadeUp .7s .22s forwards}
+.l-h1-l1{display:block;color:var(--l-text)}
+.l-h1-l2{display:block;color:var(--l-muted)}
+.l-h1-l3{display:block;color:var(--l-accent)}
+.l-hsub{font-size:17px;color:var(--l-muted);max-width:440px;line-height:1.8;font-weight:300;margin-bottom:48px;opacity:0;animation:fadeUp .7s .38s forwards}
+.l-ticker-w{overflow:hidden;border-top:1px solid var(--l-line);padding:16px 0;opacity:0;animation:fadeIn .8s .6s forwards}
+.l-ticker{display:flex;white-space:nowrap;animation:tickerScroll 22s linear infinite}
+.l-ticker span{font-family:'Anton',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:rgba(238,236,234,0.12);padding-right:48px}
+
+/* life sections */
+.l-sec{padding:112px 64px;border-bottom:1px solid var(--l-line);position:relative;overflow:hidden}
+.l-sec:nth-child(odd){background:var(--l-bg)}
+.l-sec:nth-child(even){background:var(--l-bg2)}
+.l-sec::before{content:'';position:absolute;top:0;left:0;right:0;height:1px}
+.l-sec-travel::before{background:rgba(100,180,255,0.18)}
+.l-sec-music::before{background:rgba(232,255,90,0.28)}
+.l-sec-art::before{background:rgba(190,100,255,0.18)}
+.l-sec-game::before{background:rgba(57,255,20,0.22)}
+.l-deco{position:absolute;right:-10px;top:-20px;font-family:'Anton',sans-serif;font-size:260px;color:rgba(255,255,255,0.025);line-height:1;user-select:none;pointer-events:none}
+.l-sn{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(238,236,234,0.18);margin-bottom:52px;font-weight:400;display:block}
+.l-h2{font-family:'Anton',sans-serif;font-size:clamp(52px,7.5vw,108px);line-height:.95;letter-spacing:.5px;text-transform:uppercase;color:var(--l-text);margin-bottom:32px}
+.l-h2 .acc{color:var(--l-accent)}
+.l-body{font-size:17px;color:var(--l-muted);max-width:480px;line-height:1.8;font-weight:300;margin-bottom:36px}
+.l-tags{display:flex;flex-wrap:wrap;gap:12px}
+.l-tag{font-size:12px;color:rgba(238,236,234,0.38);padding:8px 16px;border:1px solid rgba(255,255,255,0.08);transition:all var(--tf)}
+.l-tag:hover{color:var(--l-text);border-color:rgba(255,255,255,0.26)}
+
+/* travel photo grid */
+.l-travel-g{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:start;margin-bottom:64px}
+.globe-w{display:flex;justify-content:center;align-items:center}
+.globe-svg{width:220px;height:220px}
+.travel-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.travel-photo{position:relative;overflow:hidden;aspect-ratio:2/3}
+.travel-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.7) saturate(.75);transition:filter .5s var(--ease),transform .5s var(--ease)}
+.travel-photo:hover img{filter:brightness(.85) saturate(1);transform:scale(1.04)}
+.travel-photo-cap{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65);font-weight:400}
+
+/* social links */
+.l-social{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--l-text);text-decoration:none;padding:12px 20px;border:1px solid rgba(255,255,255,0.12);margin-top:36px;transition:all var(--tf)}
+.l-social svg{flex-shrink:0;opacity:.65;transition:opacity var(--tf)}
+.l-social:hover svg{opacity:1}
+.l-social-spot:hover{border-color:rgba(30,215,96,.45);color:#1ED760}
+.l-social-ig:hover{border-color:rgba(225,48,108,.45);color:#E1306C}
+
+/* music */
+.l-music-g{display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:center}
+.l-mn{display:block;font-size:14px;color:var(--l-muted);font-weight:300;margin-bottom:6px}
+.l-mname{font-family:'Anton',sans-serif;font-size:clamp(62px,9vw,120px);line-height:.88;text-transform:uppercase;color:var(--l-accent);letter-spacing:.5px;display:block;margin-bottom:16px}
+.l-viz{display:flex;align-items:flex-end;gap:4px;height:56px;margin-top:36px;max-width:220px}
+.l-vbar{flex:1;border-radius:1px 1px 0 0;background:rgba(238,236,234,0.1);animation:vp 1.5s ease-in-out infinite;min-height:4px}
+.l-vbar:nth-child(2n){animation-delay:-.4s;background:rgba(232,255,90,0.2)}
+.l-vbar:nth-child(3n){animation-delay:-.8s}
+.l-vbar:nth-child(5n){animation-delay:-1.3s;background:rgba(232,255,90,0.12)}
+@keyframes vp{0%,100%{height:12%}50%{height:82%}}
+.vinyl-svg{width:160px;height:160px;animation:vinylSpin 7s linear infinite;display:block}
+@keyframes vinylSpin{to{transform:rotate(360deg)}}
+
+/* art — photo gallery grid */
+.l-ac-g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.art-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px}
+.art-thumb{position:relative;overflow:hidden;aspect-ratio:1;background:rgba(255,255,255,0.04)}
+.art-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.65) saturate(.7);transition:filter .5s var(--ease),transform .5s var(--ease)}
+.art-thumb:hover img{filter:brightness(.85) saturate(1);transform:scale(1.06)}
+.art-thumb:first-child{grid-column:span 2;aspect-ratio:2/1}
+
+/* gaming */
+.l-game-g{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:center}
+.l-psycho-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:rgba(238,236,234,0.32);padding:7px 14px;border:1px solid rgba(255,255,255,0.08);letter-spacing:2px;text-transform:uppercase;margin-top:20px}
+.l-psycho-tag span{color:rgba(238,236,234,0.5)}
+.game-cta-box{text-align:center;padding:40px 32px;border:1px solid rgba(57,255,20,0.18);background:rgba(57,255,20,0.02);position:relative}
+.game-cta-box::before{content:'';position:absolute;inset:4px;border:1px solid rgba(57,255,20,0.07);pointer-events:none}
+.pixel-ship-big{margin:0 auto 28px;display:block}
+.play-btn-big{display:block;width:100%;font-family:'Press Start 2P',monospace;font-size:13px;color:#00FF41;background:none;border:2px solid rgba(57,255,20,.5);padding:18px 24px;cursor:pointer;transition:all var(--tf);letter-spacing:1px;text-shadow:0 0 12px rgba(57,255,20,.5);margin-bottom:12px}
+.play-btn-big:hover{background:rgba(57,255,20,.08);border-color:#00FF41;box-shadow:0 0 20px rgba(57,255,20,.12)}
+.game-cta-hint{font-size:9px;color:rgba(57,255,20,.22);letter-spacing:1.5px;font-family:'Press Start 2P',monospace}
+
+.rev{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* ═══ GAME OVERLAY ═══ */
+#gOv{display:none;position:fixed;inset:0;z-index:9000;background:#000;flex-direction:column;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace}
+#gOv.on{display:flex}
+#gOv::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,.02) 2px,rgba(0,255,65,.02) 4px);pointer-events:none;z-index:1}
+#gOv::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%);pointer-events:none;z-index:2}
+#gXBtn{position:absolute;top:20px;right:20px;background:none;border:1px solid #00FF41;color:#00FF41;font-family:'Press Start 2P',monospace;font-size:9px;padding:8px 16px;cursor:pointer;z-index:100;transition:all .2s}
+#gXBtn:hover{background:#00FF41;color:#000}
+#gW{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center}
+#gHdr{font-size:22px;color:#00FF41;text-shadow:0 0 20px rgba(0,255,65,.7);margin-bottom:5px;letter-spacing:3px;animation:gBl 3.5s infinite}
+#gSub{font-size:9px;color:rgba(0,255,65,.4);letter-spacing:2px;margin-bottom:26px}
+#gHud{display:flex;justify-content:space-between;width:480px;padding:9px 0;color:#00FF41;font-size:8.5px;letter-spacing:2px;position:relative;z-index:10}
+#gC{border:2px solid #00FF41;box-shadow:0 0 22px rgba(0,255,65,.18);display:block;z-index:10;position:relative}
+#gMsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#00FF41;text-align:center;z-index:20;gap:13px;pointer-events:none}
+#gMsg h2{font-size:20px;text-shadow:0 0 28px rgba(0,255,65,.8);animation:gBl 1.8s infinite}
+#gMsg p{font-size:8px;color:rgba(0,255,65,.6);line-height:2.5}
+#tCtl{display:none;gap:12px;padding:12px 0;z-index:10;position:relative}
+@media(max-width:600px){#tCtl{display:flex}}
+.tBtn{width:54px;height:44px;background:rgba(0,255,65,.08);border:1px solid #00FF41;color:#00FF41;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.tBtn:active{background:rgba(0,255,65,.28)}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes gBl{0%,88%,100%{opacity:1}89%{opacity:.6}93%{opacity:1}96%{opacity:.45}98%{opacity:1}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.w-hero{grid-template-columns:1fr}.w-hero-frames{display:none}}
+@media(max-width:900px){
+  .pil-row,.exp-row,.l-travel-g,.l-music-g,.l-ac-g,.l-game-g{grid-template-columns:1fr}
+  .pl,.el{padding-right:0;margin-bottom:14px}
+  .globe-w,.vinyl-svg,.game-cta-box{display:none}
+  .proj-grid{grid-template-columns:1fr}
+  .phil-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  header{padding:14px 24px}
+  .tl{display:none}
+  .w-hero,.sec-brk,.w-phil,.pil-row,.exp-row,.l-sec,.l-hero,footer{padding-left:28px;padding-right:28px}
+  .w-stats{flex-wrap:wrap}.w-stat{min-width:calc(33.33% - 1px)}
+  #projDrawer{width:100%}
+  #gHud{width:340px}#gC{width:340px !important;height:320px !important}
+  .hi-modal{padding:32px 24px}
+  .travel-photos{grid-template-columns:1fr 1fr}
+  .art-gallery{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="logoEl">ARPIT GIROTRA</div>
+  <div class="hdr-r">
+    <div class="tgl" onclick="toggleMode()" role="button" tabindex="0">
+      <span class="tl tw">Work</span>
+      <div class="tgl-tr"><div class="tgl-th"></div></div>
+      <span class="tl tf">Life</span>
+    </div>
+    <button class="hi-btn" onclick="openHello()">Say Hello</button>
+  </div>
+</header>
+
+<!-- ════════ WORK ════════ -->
+<div class="work-wrap" id="workWrap">
+
+  <div class="w-hero">
+    <div class="w-hero-left">
+      <div class="w-hero-label"><span>Design Leadership &middot; UX Management &middot; B2B SaaS &middot; Bangalore</span></div>
+      <h1 class="w-h1">Building teams<br>that <span class="hl">design well.</span></h1>
+      <p class="w-hero-desc">10+ years leading design for complex products used by millions. I build design teams from scratch, create the systems that let them scale, and make sure design has a real seat at the table.</p>
+      <div class="w-hero-actions">
+        <button class="hi-cta" onclick="openHello()">Let&rsquo;s talk &rarr;</button>
+        <span class="w-hero-open">Open to Head of Design &amp; Design Manager roles</span>
+      </div>
+    </div>
+    <!-- Floating mockup frames -->
+    <div class="w-hero-frames">
+      <svg class="frames-svg" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Frame 3 — back-most -->
+        <rect x="80" y="10" width="280" height="190" rx="5" fill="#E5E1DA" stroke="rgba(26,25,23,0.08)" stroke-width="1"/>
+        <rect x="96" y="28" width="100" height="10" rx="2" fill="rgba(26,25,23,0.15)"/>
+        <rect x="96" y="46" width="200" height="5" rx="2" fill="rgba(26,25,23,0.07)"/>
+        <rect x="96" y="58" width="160" height="5" rx="2" fill="rgba(26,25,23,0.07)"/>
+        <rect x="96" y="78" width="240" height="60" rx="3" fill="rgba(26,25,23,0.05)"/>
+        <rect x="96" y="150" width="60" height="24" rx="2" fill="rgba(26,25,23,0.2)"/>
+        <rect x="168" y="150" width="60" height="24" rx="2" fill="rgba(26,25,23,0.08)" stroke="rgba(26,25,23,0.15)" stroke-width="1"/>
+        <!-- Frame 2 — middle -->
+        <rect x="30" y="90" width="250" height="175" rx="5" fill="#EDEAE4" stroke="rgba(26,25,23,0.1)" stroke-width="1"/>
+        <rect x="46" y="108" width="90" height="9" rx="2" fill="rgba(26,25,23,0.18)"/>
+        <rect x="46" y="126" width="180" height="4" rx="2" fill="rgba(26,25,23,0.08)"/>
+        <rect x="46" y="138" width="140" height="4" rx="2" fill="rgba(26,25,23,0.06)"/>
+        <rect x="46" y="155" width="50" height="50" rx="3" fill="rgba(26,25,23,0.07)"/>
+        <rect x="108" y="155" width="50" height="50" rx="3" fill="rgba(26,25,23,0.07)"/>
+        <rect x="170" y="155" width="50" height="50" rx="3" fill="rgba(26,25,23,0.07)"/>
+        <rect x="46" y="218" width="70" height="22" rx="2" fill="rgba(26,25,23,0.22)"/>
+        <!-- Frame 1 — front -->
+        <rect x="10" y="175" width="230" height="155" rx="5" fill="#F7F5F1" stroke="rgba(26,25,23,0.14)" stroke-width="1"/>
+        <rect x="26" y="192" width="80" height="8" rx="2" fill="rgba(26,25,23,0.2)"/>
+        <rect x="26" y="208" width="180" height="3.5" rx="2" fill="rgba(26,25,23,0.09)"/>
+        <rect x="26" y="220" width="150" height="3.5" rx="2" fill="rgba(26,25,23,0.07)"/>
+        <!-- bar chart -->
+        <rect x="26" y="240" width="24" height="40" rx="2" fill="rgba(26,25,23,0.12)"/>
+        <rect x="58" y="228" width="24" height="52" rx="2" fill="rgba(26,25,23,0.18)"/>
+        <rect x="90" y="250" width="24" height="30" rx="2" fill="rgba(26,25,23,0.1)"/>
+        <rect x="122" y="236" width="24" height="44" rx="2" fill="rgba(201,168,76,0.55)"/>
+        <rect x="154" y="222" width="24" height="58" rx="2" fill="rgba(26,25,23,0.22)"/>
+        <!-- cursor dot -->
+        <circle cx="178" cy="228" r="5" fill="rgba(201,168,76,0.8)">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+
+  <div class="w-stats">
+    <div class="w-stat"><span class="sv" data-t="10" data-s="+">10+</span><span class="sl">Years Leading</span></div>
+    <div class="w-stat"><span class="sv" data-t="5">5</span><span class="sl">Designers Grown</span></div>
+    <div class="w-stat"><span class="sv" data-t="3" data-s="M+">3M+</span><span class="sl">Users Impacted</span></div>
+    <div class="w-stat"><span class="sv" data-t="40" data-s="%">40%</span><span class="sl">More Consistency</span></div>
+    <div class="w-stat"><span class="sv" data-t="2" data-s="&times;">2&times;</span><span class="sl">Team Throughput</span></div>
+    <div class="w-stat"><span class="sv" data-t="25" data-s="+">25+</span><span class="sl">Countries</span></div>
+  </div>
+
+  <div class="w-phil">
+    <div class="w-phil-top">
+      <span class="w-phil-label">How I Lead</span>
+      <span class="w-phil-h">Four things I actually believe</span>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-item"><div class="phn">01</div><div class="pht">Build the practice, not just the product</div><p class="phb">Design without systems is just luck. I've built DesignOps from zero because great designers in a broken system can't do great work. Infrastructure has to come first.</p></div>
+      <div class="phil-item"><div class="phn">02</div><div class="pht">Shape the brief, not just execute it</div><p class="phb">Design's best work starts before the brief exists. I push my team into product conversations early &mdash; to shape what gets built, not just how it looks after someone else has decided.</p></div>
+      <div class="phil-item"><div class="phn">03</div><div class="pht">Growing people is the real job</div><p class="phb">I measure my success by what my designers do next. A designer who's better in 6 months than today is the highest-ROI thing I can do. I track careers, not just sprints.</p></div>
+      <div class="phil-item"><div class="phn">04</div><div class="pht">Outcomes, not output</div><p class="phb">I don't celebrate what shipped. I celebrate what changed &mdash; for users, for the business, and for how the team works next time. Delivery is table stakes. Impact is the goal.</p></div>
+    </div>
+  </div>
+
+  <div class="sec-brk"><span class="sec-n">01</span><span class="sec-h">Where I Lead</span></div>
+  <div class="pil-row"><div class="pl"><div class="piln">01</div><div class="pilnm">Growing Designers</div><div class="pilsub">Hiring, mentoring,<br>career development</div></div><div><p class="pild">I take hiring seriously and mentoring personally. Building a team means getting the right people in, then investing in them until they outgrow what you gave them.</p><ul class="pilpts"><li>Led a team of 5 across 5 product areas</li><li>Grew 2 designers from intern to associate in 6&ndash;12 months</li><li>Built interview frameworks and raised the hiring bar org-wide</li><li>Gave designers direct stakeholder exposure as a development tool</li></ul></div></div>
+  <div class="pil-row"><div class="pl"><div class="piln">02</div><div class="pilnm">Building the Practice</div><div class="pilsub">DesignOps, systems,<br>governance</div></div><div><p class="pild">Design at scale needs infrastructure. I build the DesignOps practices, design systems, and governance frameworks that let teams work without reinventing everything each sprint.</p><ul class="pilpts"><li>Built DesignOps from zero — workflows, governance, onboarding</li><li>Cut platform inconsistencies 40% via atomic design system for 3M+ users</li><li>Design system covers UI components, motion, and illustration</li><li>Made the case to leadership and drove adoption across 5 product teams</li></ul></div></div>
+  <div class="pil-row"><div class="pl"><div class="piln">03</div><div class="pilnm">Design at the Table</div><div class="pilsub">Stakeholders, product,<br>engineering alignment</div></div><div><p class="pild">Getting design respected at leadership level means showing up prepared, making the business case for users, and building trust with product and engineering over time.</p><ul class="pilpts"><li>Close partner to Product and Engineering leadership at greytHR</li><li>Made user research findings compelling for non-design audiences</li><li>Pushed back on scope and timelines when the research demanded it</li><li>Pitches that grew the project pipeline by 20%</li></ul></div></div>
+  <div class="pil-row"><div class="pl"><div class="piln">04</div><div class="pilnm">Shipping Hard Things</div><div class="pilsub">Product design, research,<br>complex B2B at scale</div></div><div><p class="pild">I still design. Staying sharp makes me a better leader. I take on the hardest problems and bring the team through the full product cycle.</p><ul class="pilpts"><li>Mixed-method research across 200+ user touchpoints</li><li>Doubled client onboarding: 40 &rarr; 80 per month</li><li>Rebuilt payroll UX for 25+ countries</li><li>Billing: +30% satisfaction, &minus;25% support tickets</li></ul></div></div>
+
+  <div class="sec-brk"><span class="sec-n">02</span><span class="sec-h">Work I&rsquo;ve Led</span></div>
+  <div class="proj-grid">
+
+    <!-- Project 1 — Onboarding -->
+    <div class="proj-card" data-proj="onboarding">
+      <div class="proj-img">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="220" fill="#EEF2FF"/>
+          <!-- flow steps -->
+          <rect x="40" y="76" width="88" height="68" rx="4" fill="white" stroke="rgba(79,70,229,0.15)" stroke-width="1.5"/>
+          <rect x="56" y="92" width="56" height="6" rx="2" fill="rgba(79,70,229,0.3)"/>
+          <rect x="56" y="106" width="40" height="4" rx="2" fill="rgba(79,70,229,0.15)"/>
+          <rect x="56" y="118" width="48" height="4" rx="2" fill="rgba(79,70,229,0.1)"/>
+          <path d="M 128 110 L 152 110" stroke="rgba(79,70,229,0.4)" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <polygon points="152,107 158,110 152,113" fill="rgba(79,70,229,0.4)"/>
+          <rect x="160" y="76" width="88" height="68" rx="4" fill="white" stroke="rgba(79,70,229,0.15)" stroke-width="1.5"/>
+          <rect x="176" y="92" width="56" height="6" rx="2" fill="rgba(79,70,229,0.3)"/>
+          <rect x="176" y="106" width="40" height="4" rx="2" fill="rgba(79,70,229,0.15)"/>
+          <rect x="176" y="118" width="48" height="4" rx="2" fill="rgba(79,70,229,0.1)"/>
+          <path d="M 248 110 L 272 110" stroke="rgba(79,70,229,0.4)" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <polygon points="272,107 278,110 272,113" fill="rgba(79,70,229,0.4)"/>
+          <rect x="280" y="76" width="88" height="68" rx="4" fill="white" stroke="rgba(79,70,229,0.15)" stroke-width="1.5"/>
+          <rect x="296" y="92" width="56" height="6" rx="2" fill="rgba(79,70,229,0.3)"/>
+          <rect x="296" y="106" width="40" height="4" rx="2" fill="rgba(79,70,229,0.15)"/>
+          <rect x="296" y="118" width="48" height="4" rx="2" fill="rgba(79,70,229,0.1)"/>
+          <!-- big callout -->
+          <text x="420" y="95" font-family="Anton,sans-serif" font-size="56" fill="rgba(79,70,229,0.18)" letter-spacing="1">2×</text>
+          <text x="420" y="118" font-family="Inter,sans-serif" font-size="11" fill="rgba(79,70,229,0.4)" font-weight="500">THROUGHPUT</text>
+          <text x="420" y="135" font-family="Inter,sans-serif" font-size="10" fill="rgba(79,70,229,0.25)">40 → 80 clients/mo</text>
+          <!-- progress bar -->
+          <rect x="40" y="162" width="300" height="5" rx="3" fill="rgba(79,70,229,0.1)"/>
+          <rect x="40" y="162" width="180" height="5" rx="3" fill="rgba(79,70,229,0.35)"/>
+          <rect x="40" y="174" width="300" height="5" rx="3" fill="rgba(79,70,229,0.1)"/>
+          <rect x="40" y="174" width="270" height="5" rx="3" fill="rgba(79,70,229,0.5)"/>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="pco">greytHR &middot; 2022&ndash;23</span><span class="proj-arr">&rarr;</span></div>
+        <div class="pnm">Client Onboarding Redesign</div>
+        <div class="poc">Doubled throughput without adding headcount</div>
+        <div class="ptags"><span class="ptag">Leadership</span><span class="ptag">Research</span><span class="ptag">DesignOps</span></div>
+      </div>
+    </div>
+
+    <!-- Project 2 — Payroll -->
+    <div class="proj-card" data-proj="payroll">
+      <div class="proj-img">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="220" fill="#ECFDF5"/>
+          <!-- simplified world map regions as abstract shapes -->
+          <ellipse cx="180" cy="105" rx="80" ry="55" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+          <ellipse cx="340" cy="90" rx="60" ry="40" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+          <ellipse cx="460" cy="100" rx="45" ry="35" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+          <ellipse cx="280" cy="150" rx="35" ry="25" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.15)" stroke-width="1"/>
+          <!-- nodes -->
+          <circle cx="155" cy="95" r="5" fill="#10B981"/>
+          <circle cx="155" cy="95" r="10" fill="rgba(16,185,129,0.2)"><animate attributeName="r" values="8;14;8" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0;0.2" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="210" cy="118" r="4" fill="#10B981"/>
+          <circle cx="325" cy="82" r="5" fill="#10B981"/>
+          <circle cx="360" cy="100" r="3.5" fill="#10B981"/>
+          <circle cx="450" cy="88" r="4" fill="#10B981"/>
+          <circle cx="478" cy="110" r="3.5" fill="#10B981"/>
+          <circle cx="270" cy="148" r="3.5" fill="#10B981"/>
+          <!-- arcs -->
+          <path d="M 155 95 Q 240 50 325 82" fill="none" stroke="rgba(16,185,129,0.3)" stroke-width="1" stroke-dasharray="4 3"/>
+          <path d="M 325 82 Q 390 70 450 88" fill="none" stroke="rgba(16,185,129,0.3)" stroke-width="1" stroke-dasharray="4 3"/>
+          <path d="M 210 118 Q 240 130 270 148" fill="none" stroke="rgba(16,185,129,0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- callout -->
+          <text x="30" y="52" font-family="Anton,sans-serif" font-size="42" fill="rgba(16,185,129,0.2)" letter-spacing="1">25+</text>
+          <text x="30" y="72" font-family="Inter,sans-serif" font-size="11" fill="rgba(16,185,129,0.5)" font-weight="500">COUNTRIES</text>
+          <!-- legend dots -->
+          <circle cx="30" cy="170" r="4" fill="#10B981"/>
+          <text x="40" y="175" font-family="Inter,sans-serif" font-size="10" fill="rgba(16,185,129,0.5)">Weekly cycle</text>
+          <circle cx="130" cy="170" r="4" fill="rgba(16,185,129,0.5)"/>
+          <text x="140" y="175" font-family="Inter,sans-serif" font-size="10" fill="rgba(16,185,129,0.5)">Monthly cycle</text>
+          <circle cx="240" cy="170" r="4" fill="rgba(16,185,129,0.3)"/>
+          <text x="250" y="175" font-family="Inter,sans-serif" font-size="10" fill="rgba(16,185,129,0.5)">Biweekly</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="pco">greytHR &middot; 2021&ndash;22</span><span class="proj-arr">&rarr;</span></div>
+        <div class="pnm">Global Payroll UX</div>
+        <div class="poc">25+ countries, multiple pay cycles, one coherent product</div>
+        <div class="ptags"><span class="ptag">Cross-functional</span><span class="ptag">Product</span></div>
+      </div>
+    </div>
+
+    <!-- Project 3 — Design System -->
+    <div class="proj-card" data-proj="system">
+      <div class="proj-img">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="220" fill="#FAF5FF"/>
+          <!-- atoms row -->
+          <text x="30" y="46" font-family="Inter,sans-serif" font-size="9" fill="rgba(139,92,246,0.4)" font-weight="500" letter-spacing="2">ATOMS</text>
+          <circle cx="38" cy="66" r="10" fill="#8B5CF6" opacity=".85"/>
+          <circle cx="66" cy="66" r="10" fill="#A78BFA" opacity=".8"/>
+          <circle cx="94" cy="66" r="10" fill="#C4B5FD" opacity=".75"/>
+          <circle cx="122" cy="66" r="10" fill="#DDD6FE" opacity=".7"/>
+          <circle cx="150" cy="66" r="10" fill="#EDE9FE" opacity=".65"/>
+          <!-- color swatches -->
+          <rect x="190" y="56" width="20" height="20" rx="3" fill="#1A1917"/>
+          <rect x="218" y="56" width="20" height="20" rx="3" fill="#8C8780"/>
+          <rect x="246" y="56" width="20" height="20" rx="3" fill="#F7F5F1"/>
+          <rect x="274" y="56" width="20" height="20" rx="3" fill="#8B5CF6"/>
+          <rect x="302" y="56" width="20" height="20" rx="3" fill="#10B981"/>
+          <!-- molecules row -->
+          <text x="30" y="106" font-family="Inter,sans-serif" font-size="9" fill="rgba(139,92,246,0.4)" font-weight="500" letter-spacing="2">MOLECULES</text>
+          <rect x="30" y="116" width="80" height="28" rx="4" fill="#8B5CF6"/>
+          <rect x="38" y="124" width="52" height="5" rx="2" fill="rgba(255,255,255,0.7)"/>
+          <rect x="38" y="133" width="36" height="3" rx="2" fill="rgba(255,255,255,0.4)"/>
+          <rect x="122" y="116" width="80" height="28" rx="4" fill="white" stroke="rgba(139,92,246,0.3)" stroke-width="1.5"/>
+          <rect x="130" y="124" width="52" height="5" rx="2" fill="rgba(139,92,246,0.4)"/>
+          <rect x="130" y="133" width="36" height="3" rx="2" fill="rgba(139,92,246,0.2)"/>
+          <rect x="214" y="116" width="130" height="28" rx="4" fill="white" stroke="rgba(26,25,23,0.15)" stroke-width="1"/>
+          <rect x="226" y="124" width="80" height="5" rx="2" fill="rgba(26,25,23,0.15)"/>
+          <rect x="318" y="120" width="16" height="16" rx="2" fill="rgba(139,92,246,0.2)"/>
+          <!-- organisms row -->
+          <text x="30" y="166" font-family="Inter,sans-serif" font-size="9" fill="rgba(139,92,246,0.4)" font-weight="500" letter-spacing="2">ORGANISMS</text>
+          <rect x="30" y="176" width="240" height="32" rx="4" fill="white" stroke="rgba(26,25,23,0.1)" stroke-width="1"/>
+          <rect x="44" y="184" width="60" height="5" rx="2" fill="rgba(26,25,23,0.2)"/>
+          <rect x="44" y="195" width="100" height="4" rx="2" fill="rgba(26,25,23,0.1)"/>
+          <rect x="194" y="182" width="60" height="20" rx="3" fill="#8B5CF6" opacity=".6"/>
+          <!-- component count -->
+          <text x="400" y="100" font-family="Anton,sans-serif" font-size="52" fill="rgba(139,92,246,0.18)" letter-spacing="1">200+</text>
+          <text x="400" y="122" font-family="Inter,sans-serif" font-size="11" fill="rgba(139,92,246,0.4)" font-weight="500">COMPONENTS</text>
+          <text x="400" y="140" font-family="Inter,sans-serif" font-size="10" fill="rgba(139,92,246,0.25)">UI · Motion · Illustration</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="pco">greytHR &middot; 2021&ndash;23</span><span class="proj-arr">&rarr;</span></div>
+        <div class="pnm">Atomic Design System</div>
+        <div class="poc">UI, motion and illustration for 3M+ users</div>
+        <div class="ptags"><span class="ptag">DesignOps</span><span class="ptag">Systems</span></div>
+      </div>
+    </div>
+
+    <!-- Project 4 — Billing -->
+    <div class="proj-card" data-proj="billing">
+      <div class="proj-img">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="220" fill="#FFFBEB"/>
+          <!-- dashboard card -->
+          <rect x="30" y="24" width="340" height="175" rx="6" fill="white" stroke="rgba(245,158,11,0.15)" stroke-width="1.5"/>
+          <!-- card header -->
+          <rect x="46" y="40" width="80" height="8" rx="2" fill="rgba(26,25,23,0.2)"/>
+          <rect x="46" y="56" width="140" height="5" rx="2" fill="rgba(26,25,23,0.08)"/>
+          <rect x="46" y="68" width="120" height="5" rx="2" fill="rgba(26,25,23,0.06)"/>
+          <!-- satisfaction meter arc -->
+          <path d="M 80 155 A 60 60 0 0 1 200 155" fill="none" stroke="rgba(245,158,11,0.15)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 80 155 A 60 60 0 0 1 174 103" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+          <text x="140" y="148" text-anchor="middle" font-family="Anton,sans-serif" font-size="22" fill="#D97706">90%</text>
+          <text x="140" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(26,25,23,0.35)" font-weight="500">SATISFACTION</text>
+          <!-- before/after bars -->
+          <rect x="240" y="90" width="28" height="80" rx="3" fill="rgba(26,25,23,0.1)"/>
+          <text x="254" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(26,25,23,0.3)">Before</text>
+          <rect x="240" y="130" width="28" height="40" rx="3" fill="rgba(26,25,23,0.2)"/>
+          <rect x="286" y="90" width="28" height="80" rx="3" fill="rgba(245,158,11,0.15)"/>
+          <text x="300" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(245,158,11,0.7)">After</text>
+          <rect x="286" y="95" width="28" height="75" rx="3" fill="#F59E0B" opacity=".55"/>
+          <!-- callouts -->
+          <text x="400" y="80" font-family="Anton,sans-serif" font-size="36" fill="rgba(245,158,11,0.25)">+30%</text>
+          <text x="400" y="98" font-family="Inter,sans-serif" font-size="10" fill="rgba(245,158,11,0.45)" font-weight="500">SATISFACTION UP</text>
+          <text x="400" y="128" font-family="Anton,sans-serif" font-size="36" fill="rgba(245,158,11,0.25)">−25%</text>
+          <text x="400" y="146" font-family="Inter,sans-serif" font-size="10" fill="rgba(245,158,11,0.45)" font-weight="500">SUPPORT TICKETS</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="pco">Replicon &middot; 2019&ndash;20</span><span class="proj-arr">&rarr;</span></div>
+        <div class="pnm">Billing Experience Overhaul</div>
+        <div class="poc">+30% satisfaction &middot; &minus;25% support tickets</div>
+        <div class="ptags"><span class="ptag">UX</span><span class="ptag">Research</span></div>
+      </div>
+    </div>
+
+  </div><!-- /proj-grid -->
+
+  <div class="sec-brk"><span class="sec-n">03</span><span class="sec-h">Where I&rsquo;ve Worked</span></div>
+  <div class="exp-wrap">
+    <div class="exp-row"><div class="el"><div class="ep">Dec 2020 &mdash; Present</div><div class="eco">greytHR</div><div class="ect">Greytip Software</div><div class="eci">Bangalore</div></div><div><div class="er">Lead UX Designer</div><p class="escope">Led design across 5 product pillars for a B2B SaaS platform with 3M+ users. Built and managed a team of 5. Created the DesignOps practice. Shipped global product at scale.</p><ul class="erl"><li>Doubled client onboarding: 40 to 80 enterprise clients per month, no extra headcount</li><li>Led global payroll UX across 25+ countries with weekly, biweekly and monthly cycles</li><li>Built DesignOps from scratch: standardised workflows, UX governance, designer onboarding</li><li>Reduced inconsistencies 40% via atomic design system covering UI, motion and illustration</li><li>Research practice across 200+ touchpoints: interviews, ticket analysis, heat maps</li><li>Managed and mentored a team of 5; grew 2 from intern to associate in 6&ndash;12 months</li></ul></div></div>
+    <div class="exp-row"><div class="el"><div class="ep">Mar 2019 &mdash; Nov 2020</div><div class="eco">Think Design</div><div class="ect">Design Consultancy</div><div class="eci">Bangalore</div></div><div><div class="er">UX Designer</div><p class="escope">Consultancy work across B2B clients. Led redesign engagements and contributed to pitch development.</p><ul class="erl"><li>B2B platform redesign for the steel industry</li><li>Billing redesign for Replicon: +30% satisfaction, &minus;25% support queries</li><li>Design pitches that grew the project pipeline by 20%</li></ul></div></div>
+    <div class="exp-row"><div class="el"><div class="ep">Apr 2017 &mdash; Feb 2019</div><div class="eco">Ampersand Design Studio</div><div class="eci">Gurugram</div></div><div><div class="er">UI/UX Designer</div><p class="escope">Enterprise application design for large corporates.</p><ul class="erl"><li>Enterprise applications for RJ Corp and Max Life Insurance</li><li>Usability, interaction design, internal portal improvements</li></ul></div></div>
+    <div class="exp-row"><div class="el"><div class="ep">Dec 2016 &mdash; Aug 2017</div><div class="eco">Small World</div><div class="eci">Gurugram</div></div><div><div class="er">Multidisciplinary Designer</div><p class="escope">Early career. End-to-end product design ownership.</p><ul class="erl"><li>Designed Samoolam from scratch — consumer and P2P, web and mobile</li></ul></div></div>
+  </div>
+
+</div><!-- /work -->
+
+<!-- ════════ LIFE ════════ -->
+<div class="life-wrap" id="lifeWrap">
+
+  <div class="l-hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="l-hero-ghost">LIFE</div>
+    <div class="l-hero-glow"></div>
+    <div class="l-hi">
+      <div class="l-over">Arpit Girotra &mdash; Outside Work</div>
+      <h1 class="l-h1">
+        <span class="l-h1-l1">This is me,</span>
+        <span class="l-h1-l2">away from</span>
+        <span class="l-h1-l3">the desk.</span>
+      </h1>
+      <p class="l-hsub">Designer by profession. Traveller, musician, artist, crafter, and gamer by habit. This side doesn't show up on a CV.</p>
+    </div>
+    <div class="l-ticker-w">
+      <div class="l-ticker">
+        <span>Traveller &nbsp;&bull;&nbsp; Musician &nbsp;&bull;&nbsp; Artist &nbsp;&bull;&nbsp; Craftsman &nbsp;&bull;&nbsp; Gamer &nbsp;&bull;&nbsp; Explorer &nbsp;&bull;&nbsp; Maker &nbsp;&bull;&nbsp; Creator &nbsp;&bull;&nbsp;</span>
+        <span>Traveller &nbsp;&bull;&nbsp; Musician &nbsp;&bull;&nbsp; Artist &nbsp;&bull;&nbsp; Craftsman &nbsp;&bull;&nbsp; Gamer &nbsp;&bull;&nbsp; Explorer &nbsp;&bull;&nbsp; Maker &nbsp;&bull;&nbsp; Creator &nbsp;&bull;&nbsp;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAVEL -->
+  <div class="l-sec l-sec-travel">
+    <span class="l-deco">01</span>
+    <span class="l-sn rev">01 &mdash; Travel</span>
+    <div class="l-travel-g">
+      <div>
+        <h2 class="l-h2 rev">I travel<br>when I can.</h2>
+        <p class="l-body rev" style="transition-delay:.1s">Which is often. Every trip changes how I see people and problems. Fieldwork with better food and fewer slide decks.</p>
+        <div class="l-tags rev" style="transition-delay:.2s">
+          <span class="l-tag">India</span><span class="l-tag">Mountains</span><span class="l-tag">Street Food</span>
+          <span class="l-tag">Backpacking</span><span class="l-tag">City Walks</span><span class="l-tag">Southeast Asia</span>
+        </div>
+      </div>
+      <div class="globe-w rev" style="transition-delay:.3s">
+        <svg class="globe-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(238,236,234,0.1)" stroke-width="1"/>
+          <ellipse cx="100" cy="100" rx="44" ry="88" fill="none" stroke="rgba(238,236,234,0.07)" stroke-width="0.8"/>
+          <ellipse cx="100" cy="100" rx="77" ry="88" fill="none" stroke="rgba(238,236,234,0.05)" stroke-width="0.8"/>
+          <ellipse cx="100" cy="64" rx="77" ry="18" fill="none" stroke="rgba(238,236,234,0.06)" stroke-width="0.8"/>
+          <line x1="12" y1="100" x2="188" y2="100" stroke="rgba(238,236,234,0.07)" stroke-width="0.8"/>
+          <ellipse cx="100" cy="136" rx="77" ry="18" fill="none" stroke="rgba(238,236,234,0.06)" stroke-width="0.8"/>
+          <circle cx="122" cy="80" r="3.5" fill="#E8FF5A" opacity=".9"/>
+          <circle cx="122" cy="80" r="9" fill="rgba(232,255,90,0.14)"><animate attributeName="r" values="9;15;9" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.14;0;0.14" dur="2.5s" repeatCount="indefinite"/></circle>
+          <path d="M 122 80 Q 80 38 48 66" fill="none" stroke="rgba(232,255,90,0.3)" stroke-width="1.5" stroke-dasharray="120" stroke-dashoffset="120"><animate attributeName="stroke-dashoffset" values="120;0;120" dur="7s" repeatCount="indefinite"/></path>
+        </svg>
+      </div>
+    </div>
+    <!-- Photo strip -->
+    <div class="travel-photos rev" style="transition-delay:.4s">
+      <div class="travel-photo">
+        <img src="https://picsum.photos/seed/himalaya/400/600" loading="lazy" alt="Mountains">
+        <span class="travel-photo-cap">Mountains</span>
+      </div>
+      <div class="travel-photo">
+        <img src="https://picsum.photos/seed/bazaar/400/600" loading="lazy" alt="Streets">
+        <span class="travel-photo-cap">Streets</span>
+      </div>
+      <div class="travel-photo">
+        <img src="https://picsum.photos/seed/coastal/400/600" loading="lazy" alt="Coastline">
+        <span class="travel-photo-cap">Coastline</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="l-sec l-sec-music">
+    <span class="l-deco">02</span>
+    <span class="l-sn rev">02 &mdash; Music</span>
+    <div class="l-music-g">
+      <div>
+        <span class="l-mn rev">I make music as</span>
+        <span class="l-mname rev" style="transition-delay:.1s">dot2dot</span>
+        <p class="l-body rev" style="transition-delay:.2s;margin-top:14px">Electronic, ambient, wherever the mood takes me. Making music is how I think without words. Have a listen.</p>
+        <div class="l-viz rev" style="transition-delay:.25s" id="vizEl"></div>
+        <a href="https://open.spotify.com/artist/0hqq1t03qJEfGgFCnhlQfy?si=BLRq9dKJSqC8FjV0oKIcrg" target="_blank" rel="noopener" class="l-social l-social-spot rev" style="transition-delay:.35s">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Listen on Spotify
+        </a>
+      </div>
+      <div class="rev" style="transition-delay:.4s">
+        <svg class="vinyl-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#141414" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="60" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="48" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="32" fill="#E8FF5A"/>
+          <circle cx="100" cy="100" r="5" fill="#141414"/>
+          <text x="100" y="97" text-anchor="middle" font-size="7" fill="#0C0C0C" font-family="Anton,sans-serif">DOT2DOT</text>
+          <text x="100" y="108" text-anchor="middle" font-size="5" fill="rgba(12,12,12,0.5)" font-family="Inter,sans-serif">music</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ART & CRAFT -->
+  <div class="l-sec l-sec-art">
+    <span class="l-deco">03</span>
+    <span class="l-sn rev">03 &mdash; Art &amp; Craft</span>
+    <div class="l-ac-g">
+      <div>
+        <h2 class="l-h2 rev">Painted, printed,<br>made by hand.</h2>
+        <p class="l-body rev" style="transition-delay:.1s">Paintings, zines, papercraft, collage, textiles. I like working with physical materials &mdash; the tactile, the imperfect, the handmade. Keeps me honest about what design actually is.</p>
+        <div class="l-tags rev" style="transition-delay:.2s">
+          <span class="l-tag">Painting</span><span class="l-tag">Zines</span><span class="l-tag">Papercraft</span>
+          <span class="l-tag">Collage</span><span class="l-tag">Textile</span><span class="l-tag">Found Art</span>
+        </div>
+        <a href="https://www.instagram.com/dot2dot_art/" target="_blank" rel="noopener" class="l-social l-social-ig rev" style="transition-delay:.3s">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @dot2dot_art
+        </a>
+      </div>
+      <!-- Photo gallery grid -->
+      <div class="art-gallery rev" style="transition-delay:.25s">
+        <div class="art-thumb"><img src="https://picsum.photos/seed/canvas1/400/400" loading="lazy" alt="Art 1"></div>
+        <div class="art-thumb"><img src="https://picsum.photos/seed/studio2/400/400" loading="lazy" alt="Art 2"></div>
+        <div class="art-thumb"><img src="https://picsum.photos/seed/texture3/400/400" loading="lazy" alt="Art 3"></div>
+        <div class="art-thumb"><img src="https://picsum.photos/seed/paper4/400/400" loading="lazy" alt="Art 4"></div>
+        <div class="art-thumb"><img src="https://picsum.photos/seed/craft5/400/400" loading="lazy" alt="Art 5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMING -->
+  <div class="l-sec l-sec-game">
+    <span class="l-deco">04</span>
+    <span class="l-sn rev">04 &mdash; Gaming</span>
+    <div class="l-game-g">
+      <div>
+        <h2 class="l-h2 rev">I play games.</h2>
+        <p class="l-body rev" style="transition-delay:.1s">Story-driven, open world, anything that respects your time. RPG, strategy, exploration — if it has a good narrative, I'm in.</p>
+        <div class="l-psycho-tag rev" style="transition-delay:.2s">Find me online as <span>psychomad</span></div>
+      </div>
+      <div class="game-cta-box rev" style="transition-delay:.3s">
+        <svg class="pixel-ship-big" width="100" height="72" viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="2" width="12" height="12" fill="rgba(57,255,20,0.5)"/>
+          <rect x="38" y="14" width="24" height="12" fill="rgba(57,255,20,0.55)"/>
+          <rect x="28" y="26" width="44" height="12" fill="rgba(57,255,20,0.6)"/>
+          <rect x="14" y="38" width="72" height="12" fill="rgba(57,255,20,0.65)"/>
+          <rect x="4" y="50" width="92" height="12" fill="rgba(57,255,20,0.7)"/>
+          <rect x="22" y="62" width="16" height="10" fill="rgba(57,255,20,0.38)"/>
+          <rect x="62" y="62" width="16" height="10" fill="rgba(57,255,20,0.38)"/>
+          <animate attributeName="opacity" values="0.75;1;0.75" dur="2s" repeatCount="indefinite"/>
+        </svg>
+        <button class="play-btn-big" id="playBtn">[ PLAY NOW ]</button>
+        <div class="game-cta-hint">hidden level unlocked</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /life -->
+
+<footer>
+  <div>
+    <div class="ft-nm">Arpit Girotra</div>
+    <div class="ft-role">Design Leader &middot; UX Manager &middot; Bangalore</div>
+    <div class="ft-links">
+      <a href="mailto:arpit.girotra.work@gmail.com" class="ft-a">&rarr; arpit.girotra.work@gmail.com</a>
+      <a href="tel:+918800714448" class="ft-a">&rarr; +91 8800 71 4448</a>
+    </div>
+  </div>
+  <div class="ft-r">
+    <div>Open to Head of Design &amp; Design Manager roles</div>
+    <div style="margin-top:5px">India &middot; Remote-friendly</div>
+    <div class="ft-avail">Available now</div>
+  </div>
+</footer>
+
+<div id="projOv" onclick="closeDrawer()"></div>
+<div id="projDrawer"><button class="pd-back" onclick="closeDrawer()">&#8592; Back</button><div id="pdC"></div></div>
+
+<div id="hiOv" onclick="if(event.target===this)closeHello()">
+  <div class="hi-modal">
+    <button class="hi-x" onclick="closeHello()">&#10005;</button>
+    <h2 class="hi-ttl">Say Hello</h2>
+    <p class="hi-sub">Best reached by email or phone. CV below.</p>
+    <div class="hi-contacts">
+      <a href="mailto:arpit.girotra.work@gmail.com" class="hi-c">&rarr; arpit.girotra.work@gmail.com</a>
+      <a href="tel:+918800714448" class="hi-c">&rarr; +91 8800 71 4448</a>
+    </div>
+    <a href="arpit-girotra-cv.pdf" download class="hi-cv">Download CV &darr;</a>
+  </div>
+</div>
+
+<div id="gOv">
+  <button id="gXBtn" onclick="closeGame()">&#10005; ESC</button>
+  <div id="gW">
+    <div id="gHdr">ARPIT INVADERS</div>
+    <div id="gSub">a hidden level &mdash; design vs chaos</div>
+    <div id="gHud"><span>SCORE: <span id="gSc">0000</span></span><span>HI: <span id="gHi">0000</span></span><span>LIVES: <span id="gLv">&#9829;&#9829;&#9829;</span></span></div>
+    <div style="position:relative">
+      <canvas id="gC" width="480" height="440"></canvas>
+      <div id="gMsg"><h2 id="gMT">INSERT COIN</h2><p id="gMB">PRESS SPACE TO START&#10;&#8592; &#8594; MOVE &middot; SPACE SHOOT&#10;ESC TO EXIT</p></div>
+    </div>
+    <div id="tCtl"><div class="tBtn" id="tL">&#8592;</div><div class="tBtn" id="tF">&#9679;</div><div class="tBtn" id="tR">&#8594;</div></div>
+  </div>
+</div>
+
+<script>
+const PD={
+  onboarding:{name:'Client Onboarding Redesign',co:'greytHR',year:'2022–23',tags:['Leadership','Research','DesignOps'],imgSeed:'office-workflow',
+    lead:'I ran a 3-person team through this over 8 weeks. The key call was stopping the team from patching the existing flow and starting from the user\'s first moment of contact. That meant making the case upward — this would take longer — and convincing engineering to rebuild parts of the portal. I held the line on the research findings when pressure came to ship faster. That discipline is what got us to 2×.',
+    problem:'The implementation team was capped at 40 enterprise clients per month. The onboarding process had grown organically, was fragmented and manual, and each new client felt like starting from scratch.',
+    steps:['3 weeks shadow sessions with the implementation team','Full journey mapping — 7 critical bottlenecks identified','Redesigned the client portal for self-serve onboarding','Rebuilt internal tooling to cut repetitive manual work','Research-gated scope against business pressure to rush'],
+    outcome:'Throughput doubled from 40 to 80 enterprise clients per month. No headcount added.',
+    metrics:[{v:'2×',l:'Throughput'},{v:'0',l:'New Hires'},{v:'80',l:'Clients/Month'}]},
+  payroll:{name:'Global Payroll UX',co:'greytHR',year:'2021–22',tags:['Cross-functional','Product Design','Research'],imgSeed:'world-map',
+    lead:'Cross-functional across product, engineering, legal, and market teams in 4 regions. The hardest call was choosing a flexible-but-simple architecture when pressure was to build different flows per market. I made that call, defended it against pushback, and the single-system approach is what made the international rollout actually work.',
+    problem:'greytHR was built for Indian payroll. International expansion meant different currencies, tax rules, pay frequencies, and compliance requirements. The existing UX couldn\'t stretch without breaking.',
+    steps:['Regulatory and user research across 25+ target countries','Interviews with international payroll managers and HR leads','Flexible pay cycle architecture: weekly, biweekly, monthly — one system','Country-specific configuration without exploding complexity','Single design language maintained across all markets'],
+    outcome:'greytHR launched in 25+ countries. The payroll UX supports multiple pay cycles and local compliance without a separate product per market.',
+    metrics:[{v:'25+',l:'Countries'},{v:'3',l:'Pay Cycles'},{v:'1',l:'Unified System'}]},
+  system:{name:'Atomic Design System',co:'greytHR',year:'2021–23',tags:['DesignOps','Systems','Leadership'],imgSeed:'design-components',
+    lead:'I made the case for this to leadership. The pitch was consistency and speed; the real case was quality and team morale. Getting sign-off was half the battle. Adoption was harder. I set up weekly design crits, ran pair sessions with teams building on the system, and made it the path of least resistance.',
+    problem:'5 product teams were each building their own components. The platform had hundreds of slightly different buttons, form fields, and patterns. Inconsistency was measurable and getting worse.',
+    steps:['Full UI audit across all product areas — baseline inconsistency measured','Prioritised components by usage and inconsistency severity','Built atomic component library in Figma from first principles','Extended system to motion and illustration','Weekly crits to drive adoption across 5 teams'],
+    outcome:'Design inconsistencies dropped 40% platform-wide. New designers onboard faster. Covers UI, motion, and illustration for 3M+ users.',
+    metrics:[{v:'40%',l:'Fewer Issues'},{v:'3M+',l:'Users'},{v:'200+',l:'Components'}]},
+  billing:{name:'Billing Experience Overhaul',co:'Replicon via Think Design',year:'2019–20',tags:['UX Design','Research','Stakeholder'],imgSeed:'dashboard-ui',
+    lead:'First project where I had to balance user advocacy with client relationship pressure. The client wanted fast patches; research showed the whole flow needed rethinking. I presented findings directly to senior stakeholders — not through a PM buffer — and made the ROI case for the larger scope. They agreed.',
+    problem:'Users couldn\'t understand invoices, struggled to manage subscriptions, and called support for things they should handle themselves.',
+    steps:['Heuristic evaluation — 12 critical issues mapped','User interviews across 8 customers on different subscription types','Support ticket analysis — most common pain points identified','Redesigned billing dashboard, invoice view and subscription management','Direct stakeholder presentation to make the case for full-scope work'],
+    outcome:'Billing satisfaction improved 30%. Support tickets on billing dropped 25%. The client chose the larger scope.',
+    metrics:[{v:'+30%',l:'Satisfaction'},{v:'−25%',l:'Support Tickets'},{v:'12',l:'Issues Fixed'}]}
+};
+
+function openDrawer(k){
+  const d=PD[k];if(!d)return;
+  document.getElementById('pdC').innerHTML=`
+    <img class="pd-hero-img" src="https://picsum.photos/seed/${d.imgSeed}/540/180" loading="lazy" alt="${d.name}">
+    <div class="pd-nm">${d.name}</div><div class="pd-co">${d.co} &middot; ${d.year}</div>
+    <div class="pd-tags">${d.tags.map(t=>`<span class="pd-tag">${t}</span>`).join('')}</div>
+    <div class="pd-metrics">${d.metrics.map(m=>`<div class="pd-metric"><span class="pd-mv">${m.v}</span><span class="pd-ml">${m.l}</span></div>`).join('')}</div>
+    <div class="pd-lead"><span class="pd-lead-l">My role as leader</span><p class="pd-lead-t">${d.lead}</p></div>
+    <div class="pd-sec"><span class="pd-sl">The Problem</span><p class="pd-txt">${d.problem}</p></div>
+    <div class="pd-sec"><span class="pd-sl">What We Did</span><ul class="pd-list">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+    <div class="pd-sec"><span class="pd-sl">Outcome</span><p class="pd-txt">${d.outcome}</p></div>`;
+  document.getElementById('projDrawer').classList.add('open');
+  document.getElementById('projOv').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){document.getElementById('projDrawer').classList.remove('open');document.getElementById('projOv').classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.proj-card[data-proj]').forEach(r=>r.addEventListener('click',()=>openDrawer(r.dataset.proj)));
+
+let isLife=false,busy=false;
+function toggleMode(){
+  if(busy)return;busy=true;isLife=!isLife;
+  const ww=document.getElementById('workWrap'),lw=document.getElementById('lifeWrap');
+  document.body.classList.toggle('life',isLife);
+  if(isLife){ww.style.opacity='0';setTimeout(()=>{ww.style.display='none';lw.style.display='block';lw.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{lw.style.opacity='1';busy=false;window.scrollTo({top:0});initParticles()}))},320);}
+  else{lw.style.opacity='0';setTimeout(()=>{lw.style.display='none';ww.style.display='block';ww.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{ww.style.opacity='1';busy=false;window.scrollTo({top:0})}))},320);}
+}
+document.querySelector('.tgl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')toggleMode()});
+function openHello(){document.getElementById('hiOv').classList.add('on')}
+function closeHello(){document.getElementById('hiOv').classList.remove('on')}
+
+function easeOut(t){return 1-Math.pow(2,-10*t)}
+function animStat(el,t,s,dur=1800){const st=performance.now();const ii=Number.isInteger(t);(function step(now){const p=Math.min((now-st)/dur,1);el.textContent=(ii?Math.floor(t*easeOut(p)):(t*easeOut(p)).toFixed(1))+s;if(p<1)requestAnimationFrame(step)})(st)}
+const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.sv[data-t]').forEach(el=>animStat(el,parseFloat(el.dataset.t),el.dataset.s||''));cObs.disconnect()}})},{threshold:.25});
+const nb=document.querySelector('.w-stats');if(nb)cObs.observe(nb);
+
+const wObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.05,rootMargin:'0px 0px -16px 0px'});
+document.querySelectorAll('.pil-row,.exp-row,.proj-card,.phil-item').forEach((el,i)=>{el.style.transitionDelay=`${i*.06}s`;wObs.observe(el)});
+const lObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.06});
+document.querySelectorAll('.rev').forEach(el=>lObs.observe(el));
+
+const viz=document.getElementById('vizEl');
+if(viz){for(let i=0;i<12;i++){const b=document.createElement('div');b.className='l-vbar';b.style.animationDuration=(0.9+Math.random()*1.4)+'s';b.style.animationDelay=(-Math.random()*2.5)+'s';viz.appendChild(b)}}
+
+let pInit=false;
+function initParticles(){
+  if(pInit)return;pInit=true;
+  const cv=document.getElementById('heroCanvas');if(!cv)return;
+  const cx=cv.getContext('2d');
+  function rsz(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}rsz();window.addEventListener('resize',rsz);
+  const pts=[];for(let i=0;i<70;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.4+Math.random()*1.3,vy:-.1-Math.random()*.22,vx:(Math.random()-.5)*.06,op:.025+Math.random()*.08,acc:Math.random()<.12});
+  (function loop(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.acc?`rgba(232,255,90,${p.op*1.8})`:`rgba(255,255,255,${p.op})`;cx.fill();p.y+=p.vy;p.x+=p.vx;if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width}});requestAnimationFrame(loop)})();
+}
+
+let lClk=0,lT;
+document.getElementById('logoEl').addEventListener('click',()=>{lClk++;clearTimeout(lT);lT=setTimeout(()=>lClk=0,1200);if(lClk>=3){openGame();lClk=0}});
+document.getElementById('playBtn').addEventListener('click',()=>openGame());
+
+const gOvEl=document.getElementById('gOv'),gc=document.getElementById('gC'),cx2=gc.getContext('2d');
+const GW=480,GH=440,PW=36,PH=12,BW=3,BH=10;
+const dpr=window.devicePixelRatio||1;
+if(dpr>1){gc.width=GW*dpr;gc.height=GH*dpr;gc.style.width=GW+'px';gc.style.height=GH+'px';cx2.scale(dpr,dpr)}
+const IA=[[[0,0,0,1,1,0,0,0],[0,0,1,1,1,1,0,0],[0,1,1,1,1,1,1,0],[1,1,0,1,1,0,1,1],[1,1,1,1,1,1,1,1],[0,0,1,0,0,1,0,0]],[[0,1,0,0,0,0,1,0],[0,0,1,0,0,1,0,0],[0,1,1,1,1,1,1,0],[1,1,0,1,1,0,1,1],[1,1,1,1,1,1,1,1],[1,0,0,0,0,0,0,1]],[[0,0,1,1,1,1,0,0],[1,1,1,1,1,1,1,1],[1,1,0,1,1,0,1,1],[1,1,1,1,1,1,1,1],[0,1,1,0,0,1,1,0],[1,0,0,0,0,0,0,1]]];
+const PA=[[0,0,0,0,0,1,1,0,0,0,0,0],[0,0,0,0,1,1,1,1,0,0,0,0],[0,0,0,1,1,1,1,1,1,0,0,0],[0,1,1,1,1,1,1,1,1,1,1,0],[1,1,1,1,1,1,1,1,1,1,1,1]];
+let pl,pB,iB,inv,sc,hi=0,lv,gR=false,gS=false,iD,iMT,iFT,iFI,fr,sC;const KS={};
+document.addEventListener('keydown',e=>{KS[e.key]=true;if(e.key===' '&&gOvEl.classList.contains('on')){e.preventDefault();if(!gS)startGame()}if(e.key==='Escape'){closeGame();closeHello();closeDrawer()}});
+document.addEventListener('keyup',e=>KS[e.key]=false);
+['tL','tR','tF'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const k=id==='tL'?'ArrowLeft':id==='tR'?'ArrowRight':' ';el.addEventListener('touchstart',ev=>{ev.preventDefault();KS[k]=true;if(id==='tF'&&!gS)startGame()},{passive:false});el.addEventListener('touchend',ev=>{ev.preventDefault();KS[k]=false},{passive:false})});
+function openGame(){gOvEl.classList.add('on');gS=false;gR=false;sc=0;lv=3;smsg('INSERT COIN','PRESS SPACE TO START\n← → MOVE · SPACE SHOOT\nESC TO EXIT');uhud()}
+function closeGame(){gOvEl.classList.remove('on');gR=false}
+function smsg(t,b){document.getElementById('gMsg').style.display='flex';document.getElementById('gMT').textContent=t;document.getElementById('gMB').textContent=b}
+function hmsg(){document.getElementById('gMsg').style.display='none'}
+function uhud(){document.getElementById('gSc').textContent=String(sc||0).padStart(4,'0');document.getElementById('gHi').textContent=String(hi||0).padStart(4,'0');document.getElementById('gLv').textContent=['♥♥♥','♥♥','♥',''][Math.max(0,Math.min(3,3-(lv||0)))]}
+function startGame(){sc=0;lv=3;iD=1;fr=0;sC=0;iMT=0;iFT=0;iFI=100;pB=[];iB=[];gR=true;gS=true;pl={x:GW/2-PW/2,y:GH-34,speed:4};inv=[];for(let r=0;r<4;r++)for(let c=0;c<10;c++)inv.push({x:40+c*40,y:52+r*26,alive:true,type:r===0?0:r<=2?1:2,row:r,col:c,pts:r===0?30:r<=2?20:10});hmsg();uhud();let la=0;(function lp(ts){if(!gR)return;if(la)gu(ts-la);la=ts;gd();requestAnimationFrame(lp)})(0)}
+function gu(){fr++;if(KS['ArrowLeft']||KS['a'])pl.x=Math.max(0,pl.x-pl.speed);if(KS['ArrowRight']||KS['d'])pl.x=Math.min(GW-PW,pl.x+pl.speed);sC--;if((KS[' ']||KS['ArrowUp'])&&sC<=0){pB.push({x:pl.x+PW/2-BW/2,y:pl.y-BH});sC=20;bp(880,'sine',.08,.08)}pB=pB.filter(b=>{b.y-=8;return b.y>-BH});iB=iB.filter(b=>{b.y+=3.5;return b.y<GH+BH});iMT++;const al=inv.filter(i=>i.alive);const sp=Math.max(3,36-al.length*.8);if(iMT>=sp){iMT=0;let mx=Infinity,Mx=-Infinity;al.forEach(i=>{mx=Math.min(mx,i.x);Mx=Math.max(Mx,i.x+16)});const dr=(iD===1&&Mx+8>GW)||(iD===-1&&mx-8<0);if(dr){iD*=-1;al.forEach(i=>i.y+=14)}else{al.forEach(i=>i.x+=8*iD)}if(al.some(i=>i.y+12>=pl.y)){eg(false);return}}iFT++;if(iFT>=iFI){iFT=0;iFI=Math.max(32,100-(40-al.length));const cs={};al.forEach(i=>{if(!cs[i.col]||i.row>cs[i.col].row)cs[i.col]=i});const sh=Object.values(cs);if(sh.length){const s=sh[Math.floor(Math.random()*sh.length)];iB.push({x:s.x+8-BW/2,y:s.y+12})}}for(let bi=pB.length-1;bi>=0;bi--){const b=pB[bi];for(const v of inv){if(!v.alive)continue;if(b.x<v.x+16&&b.x+BW>v.x&&b.y<v.y+12&&b.y+BH>v.y){v.alive=false;pB.splice(bi,1);sc+=v.pts;if(sc>hi)hi=sc;uhud();bp(300,'sawtooth',.15,.1);break}}}for(let bi=iB.length-1;bi>=0;bi--){const b=iB[bi];if(b.x<pl.x+PW&&b.x+BW>pl.x&&b.y<pl.y+PH&&b.y+BH>pl.y){iB.splice(bi,1);lv--;uhud();bp(150,'square',.4,.12);if(lv<=0){eg(false);return}pl.x=GW/2-PW/2}}if(al.length===0)eg(true)}
+function gd(){cx2.clearRect(0,0,GW,GH);cx2.strokeStyle='rgba(0,255,65,0.035)';cx2.lineWidth=1;for(let x=0;x<GW;x+=20){cx2.beginPath();cx2.moveTo(x,0);cx2.lineTo(x,GH);cx2.stroke()}for(let y=0;y<GH;y+=20){cx2.beginPath();cx2.moveTo(0,y);cx2.lineTo(GW,y);cx2.stroke()}const IC=['#FF2D7E','#00E5FF','#39FF14'];inv.forEach(v=>{if(!v.alive)return;const a=IA[v.type];cx2.fillStyle=IC[v.type];cx2.shadowColor=IC[v.type];cx2.shadowBlur=4;for(let r=0;r<a.length;r++)for(let c=0;c<a[r].length;c++)if(a[r][c])cx2.fillRect(v.x+c*2,v.y+r*2,2,2);cx2.shadowBlur=0});cx2.fillStyle='#00FF41';cx2.shadowColor='#00FF41';cx2.shadowBlur=9;for(let r=0;r<PA.length;r++)for(let c=0;c<PA[r].length;c++)if(PA[r][c])cx2.fillRect(pl.x+c*3,pl.y+r*2,3,2);cx2.shadowBlur=0;cx2.fillStyle='#00FF41';cx2.shadowColor='#00FF41';cx2.shadowBlur=7;pB.forEach(b=>cx2.fillRect(b.x,b.y,BW,BH));cx2.shadowBlur=0;cx2.fillStyle='#FF2D7E';cx2.shadowColor='#FF2D7E';cx2.shadowBlur=7;iB.forEach(b=>cx2.fillRect(b.x,b.y,BW,BH));cx2.shadowBlur=0;cx2.strokeStyle='rgba(0,255,65,0.18)';cx2.lineWidth=1;cx2.beginPath();cx2.moveTo(0,GH-16);cx2.lineTo(GW,GH-16);cx2.stroke()}
+function eg(w){gR=false;gS=false;if(w){smsg('YOU WIN!',`SCORE: ${String(sc).padStart(4,'0')}\n\nSPACE TO PLAY AGAIN\n\n...now hire Arpit?`)}else{smsg('GAME OVER',`SCORE: ${String(sc).padStart(4,'0')}\n\nSPACE TO TRY AGAIN\n\n"Failure = iteration"\n– every UX lead ever`)}}
+let ac=null;function getAC(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function bp(f,tp,d,v=.08){try{const a=getAC(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type=tp;o.frequency.setValueAtTime(f,a.currentTime);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}catch(e){}}
+</script>
+</body>
+</html>
